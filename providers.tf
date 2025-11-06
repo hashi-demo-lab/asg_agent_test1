@@ -1,5 +1,7 @@
-# provider configuration blocks
-# example:
-# provider "aws" {
-#   region = var.aws_region
-# }   
+provider "aws" {
+  region = var.region
+
+  default_tags {
+    tags = var.common_tags
+  }
+}
