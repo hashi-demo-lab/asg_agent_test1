@@ -114,9 +114,15 @@ resource "aws_kms_key_policy" "ebs" {
         Action = [
           "kms:Decrypt",
           "kms:GenerateDataKey",
-          "kms:CreateGrant"
+          "kms:CreateGrant",
+          "kms:DescribeKey"
         ]
         Resource = "*"
+        Condition = {
+          StringEquals = {
+            "kms:ViaService" = "ec2.${data.aws_region.current.id}.amazonaws.com"
+          }
+        }
       },
       {
         Sid    = "Allow Auto Scaling to use the key"
@@ -127,9 +133,15 @@ resource "aws_kms_key_policy" "ebs" {
         Action = [
           "kms:Decrypt",
           "kms:GenerateDataKey",
-          "kms:CreateGrant"
+          "kms:CreateGrant",
+          "kms:DescribeKey"
         ]
         Resource = "*"
+        Condition = {
+          StringEquals = {
+            "kms:ViaService" = "ec2.${data.aws_region.current.id}.amazonaws.com"
+          }
+        }
       }
     ]
   })
@@ -294,7 +306,7 @@ module "alb" {
       target_type          = "instance"
       vpc_id               = module.vpc.vpc_id
       deregistration_delay = 30
-      create_attachment    = false  # ASG handles target registration
+      create_attachment    = false # ASG handles target registration
 
       # Health Check Configuration
       health_check = {
