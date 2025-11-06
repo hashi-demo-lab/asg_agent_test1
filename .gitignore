@@ -42,3 +42,22 @@ credentials.json
 # exclude agent sandbox files backend and tfvars
 sandbox.auto.tfvars
 sandbox.backend.tf
+
+# Terraform lock file
+.terraform.lock.hcl
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Additional log and temp files
+*.log
+*.tmp
+*.bak

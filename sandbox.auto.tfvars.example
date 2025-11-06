@@ -1,0 +1,37 @@
+# Environment Configuration
+environment  = "development"
+project_name = "asg-alb-demo"
+
+# AWS Region Configuration
+region = "ap-southeast-2"
+
+# VPC Configuration
+vpc_cidr           = "10.0.0.0/16"
+availability_zones = ["ap-southeast-2a", "ap-southeast-2b"]
+
+# EC2 Instance Configuration
+instance_type = "t3.micro"
+# Amazon Linux 2023 AMI ID (update for your region)
+ami_id = "ami-0XXXXXXXXXX"  # Replace with actual AMI ID
+
+# Auto Scaling Configuration
+min_size         = 2
+max_size         = 4
+desired_capacity = 2
+cpu_target       = 50.0
+
+# Monitoring and Logging Configuration
+enable_cloudtrail       = true
+enable_vpc_flow_logs    = true
+log_retention_days      = 90
+alb_access_logs_enabled = true
+
+# Common Tags
+common_tags = {
+  Application = "web-application"
+  Environment = "development"
+  Project     = "asg-alb-infrastructure"
+  ManagedBy   = "Terraform"
+  Owner       = "DevOps"
+  CostCenter  = "Development"
+}
