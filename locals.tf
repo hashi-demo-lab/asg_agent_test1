@@ -15,8 +15,7 @@ locals {
   # User Data Script for Web Server Initialization
   user_data = <<-EOT
     #!/bin/bash
-    # Update system
-    dnf update -y
+    # Note: Skipping dnf update to speed up instance initialization
 
     # Install and configure httpd
     dnf install -y httpd
@@ -56,8 +55,5 @@ locals {
     # Start and enable httpd
     systemctl start httpd
     systemctl enable httpd
-
-    # Configure CloudWatch Logs (optional)
-    dnf install -y amazon-cloudwatch-agent
   EOT
 }

@@ -369,7 +369,7 @@ module "asg" {
 
   # Health Check Configuration
   health_check_type         = "ELB"
-  health_check_grace_period = 300
+  health_check_grace_period = 600 # Increased to 10 minutes for instance initialization
 
   # Traffic Source Attachments (Target Group)
   traffic_source_attachments = {
