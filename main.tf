@@ -294,6 +294,7 @@ module "alb" {
       target_type          = "instance"
       vpc_id               = module.vpc.vpc_id
       deregistration_delay = 30
+      create_attachment    = false  # ASG handles target registration
 
       # Health Check Configuration
       health_check = {
