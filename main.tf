@@ -106,55 +106,31 @@ resource "aws_kms_key_policy" "ebs" {
         Resource = "*"
       },
       {
-        Sid    = "Allow EC2 to use the key"
+        Sid    = "Allow service-linked role use of the customer managed key"
         Effect = "Allow"
         Principal = {
-          Service = "ec2.amazonaws.com"
+          AWS = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/aws-service-role/autoscaling.amazonaws.com/AWSServiceRoleForAutoScaling"
         }
         Action = [
+          "kms:Encrypt",
           "kms:Decrypt",
-          "kms:GenerateDataKey",
+          "kms:ReEncrypt*",
+          "kms:GenerateDataKey*",
           "kms:DescribeKey"
         ]
         Resource = "*"
-        Condition = {
-          StringEquals = {
-            "kms:ViaService" = "ec2.${data.aws_region.current.id}.amazonaws.com"
-          }
-        }
-      },
-      {
-        Sid    = "Allow Auto Scaling to use the key"
-        Effect = "Allow"
-        Principal = {
-          Service = "autoscaling.amazonaws.com"
-        }
-        Action = [
-          "kms:Decrypt",
-          "kms:GenerateDataKey",
-          "kms:DescribeKey"
-        ]
-        Resource = "*"
-        Condition = {
-          StringEquals = {
-            "kms:ViaService" = "ec2.${data.aws_region.current.id}.amazonaws.com"
-          }
-        }
       },
       {
         Sid    = "Allow attachment of persistent resources"
         Effect = "Allow"
         Principal = {
-          Service = [
-            "ec2.amazonaws.com",
-            "autoscaling.amazonaws.com"
-          ]
+          AWS = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/aws-service-role/autoscaling.amazonaws.com/AWSServiceRoleForAutoScaling"
         }
         Action   = "kms:CreateGrant"
         Resource = "*"
         Condition = {
           Bool = {
-            "kms:GrantIsForAWSResource" = "true"
+            "kms:GrantIsForAWSResource" = true
           }
         }
       }
