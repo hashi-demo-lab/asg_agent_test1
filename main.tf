@@ -114,7 +114,6 @@ resource "aws_kms_key_policy" "ebs" {
         Action = [
           "kms:Decrypt",
           "kms:GenerateDataKey",
-          "kms:CreateGrant",
           "kms:DescribeKey"
         ]
         Resource = "*"
@@ -133,13 +132,29 @@ resource "aws_kms_key_policy" "ebs" {
         Action = [
           "kms:Decrypt",
           "kms:GenerateDataKey",
-          "kms:CreateGrant",
           "kms:DescribeKey"
         ]
         Resource = "*"
         Condition = {
           StringEquals = {
             "kms:ViaService" = "ec2.${data.aws_region.current.id}.amazonaws.com"
+          }
+        }
+      },
+      {
+        Sid    = "Allow attachment of persistent resources"
+        Effect = "Allow"
+        Principal = {
+          Service = [
+            "ec2.amazonaws.com",
+            "autoscaling.amazonaws.com"
+          ]
+        }
+        Action   = "kms:CreateGrant"
+        Resource = "*"
+        Condition = {
+          Bool = {
+            "kms:GrantIsForAWSResource" = "true"
           }
         }
       }
